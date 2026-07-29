@@ -1,0 +1,64 @@
+<ion-header [translucent]="true" class="detail-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/pokemon" text=""></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="detail-shell">
+    <div *ngIf="isLoading" class="state state-loading">
+      <ion-spinner name="crescent"></ion-spinner>
+    </div>
+
+    <div *ngIf="!isLoading && errorMessage" class="state state-error">
+      <ion-text color="danger">{{ errorMessage }}</ion-text>
+    </div>
+
+    <section *ngIf="!isLoading && !errorMessage && pokemon" class="detail-card">
+      <div class="detail-art-panel">
+        <span class="detail-id">{{ formatPokemonId(pokemon.id) }}</span>
+        <h1>{{ pokemon.name }}</h1>
+        <div class="type-list">
+          <span *ngFor="let type of pokemon.types" class="type-chip">{{ type }}</span>
+        </div>
+        <div class="artwork-stage">
+          <img [src]="pokemon.image" alt="Official artwork of {{ pokemon.name }}" />
+        </div>
+      </div>
+
+      <div class="detail-info-panel">
+        <div class="overview-card">
+          <span class="eyebrow">Pokédex Entry</span>
+          <h2>Core stats and type identity in a polished web-style layout.</h2>
+          <p>
+            Mantuvimos una lectura visual muy fuerte usando bloques amplios, contraste suave
+            y el artwork como protagonista.
+          </p>
+        </div>
+
+        <div class="metrics-grid">
+          <article class="metric-card">
+            <span>{{ getMetricLabel('height') }}</span>
+            <strong>{{ getMetricValue('height') }}</strong>
+          </article>
+
+          <article class="metric-card">
+            <span>{{ getMetricLabel('weight') }}</span>
+            <strong>{{ getMetricValue('weight') }}</strong>
+          </article>
+        </div>
+
+        <div class="type-card">
+          <span class="eyebrow">Typing</span>
+          <div class="type-list">
+            <span *ngFor="let type of pokemon.types" class="type-chip">{{ type }}</span>
+          </div>
+        </div>
+
+        <a class="back-link" [routerLink]="['/pokemon']">Back to Pokédex</a>
+      </div>
+    </section>
+  </div>
+</ion-content>

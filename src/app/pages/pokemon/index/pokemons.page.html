@@ -1,0 +1,51 @@
+<ion-content [fullscreen]="true">
+  <div class="pokedex-shell">
+    <div class="pokedex-hero">
+      <div class="hero-copy">
+        <span class="eyebrow">Kanto Starter Index</span>
+        <h1>
+          Discover every Pokémon with a clean, web-inspired browsing experience.
+        </h1>
+        <p>
+          Explora la primera tanda de criaturas con tarjetas visuales, números
+          claros y navegación rápida al detalle.
+        </p>
+      </div>
+
+      <div class="hero-panel">
+        <span>30 Pokémon</span>
+        <strong>Official artwork</strong>
+        <p>Una galería ligera con foco visual en la ilustración y el nombre.</p>
+      </div>
+    </div>
+
+    <div *ngIf="isLoading" class="state state-loading">
+      <ion-spinner name="crescent"></ion-spinner>
+    </div>
+
+    <div *ngIf="!isLoading && errorMessage" class="state state-error">
+      <ion-text color="danger">{{ errorMessage }}</ion-text>
+    </div>
+
+    <div *ngIf="!isLoading && !errorMessage" class="pokemon-grid">
+      <a
+        *ngFor="let pokemon of pokemons; trackBy: trackByPokemonId"
+        class="pokemon-card"
+        [routerLink]="['/pokemon', pokemon.id]"
+      >
+        <span class="card-id">{{ formatPokemonId(pokemon.id) }}</span>
+        <div class="artwork-frame">
+          <img
+            [src]="pokemon.image"
+            alt="Official artwork of {{ pokemon.name }}"
+            loading="lazy"
+          />
+        </div>
+        <div class="card-copy">
+          <h2>{{ pokemon.name }}</h2>
+          <p>View profile</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</ion-content>
